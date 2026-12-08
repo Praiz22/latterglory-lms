@@ -3,500 +3,418 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Latter Glory Academy · Result Management System</title>
-
-    <!-- Bootstrap 5 CSS -->
+    <title>Latter Glory Academy - Student Result Generator</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <!-- Custom Stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="latter-glory.ico">
 </head>
 <body>
 
-    <!-- =========================================================
-         MODAL 1: ADMIN / STAFF ACCESS GATE
-         ========================================================= -->
-    <div id="authModal" class="lga-modal-backdrop">
-        <div class="lga-modal-card">
-            <div class="text-center mb-3">
-                <img src="latter-glory logo.png" alt="Latter Glory Academy Logo" class="lga-modal-logo" onerror="this.style.display='none'">
-                <h4 class="fw-bold mb-1">Latter Glory Academy</h4>
-                <p class="text-muted small mb-0">Result Processing &amp; Academic Analytics Portal</p>
-            </div>
-
-            <form id="adminAuthForm">
-                <div class="mb-3">
-                    <label for="adminKeyInput" class="form-label fw-semibold small">Admin / Staff Access Key</label>
-                    <input type="password" id="adminKeyInput" class="form-control" placeholder="Enter access key" required autocomplete="current-password">
-                </div>
-
-                <div id="authError" class="alert alert-danger py-2 small d-none" role="alert">
-                    <i class="fas fa-exclamation-triangle me-1"></i> Invalid access key. Please try again.
-                </div>
-
-                <button type="submit" id="adminBtn" class="btn btn-brand w-100 fw-semibold">
-                    <i class="fas fa-lock-open me-2"></i> Unlock Portal
-                </button>
-            </form>
-        </div>
+    <div id="authModal" class="modal-backdrop">
+        <form id="adminAuthForm" class="auth-modal glassmorphic" novalidate>
+            <img src="latter-glory logo.png" alt="Latter Glory Academy Logo" class="pulse-logo mb-3" />
+            <h4 class="text-danger fw-bold">Admin Access</h4>
+            <input type="password" id="adminKeyInput" placeholder="Enter Admin Key" autocomplete="current-password" required />
+            <button id="adminBtn" type="submit">Access</button>
+            <p id="authError" class="text-danger mt-2 d-none">Invalid key</p>
+        </form>
     </div>
 
-    <!-- =========================================================
-         MODAL 2: ACADEMIC SESSION & TERM CONFIGURATION
-         ========================================================= -->
-    <div id="sessionConfigModal" class="lga-modal-backdrop d-none">
-        <div class="lga-modal-card">
-            <div class="mb-3">
-                <h5 class="fw-bold mb-1"><i class="fas fa-calendar-alt me-2 text-brand"></i>Session &amp; Term Setup</h5>
-                <p class="text-muted small mb-0">Confirm the active academic session, term, and next resumption date.</p>
-            </div>
-
-            <div class="row g-2 mb-3">
-                <div class="col-6">
-                    <label for="modalSessionInput" class="form-label small fw-semibold">Academic Session</label>
-                    <input type="text" id="modalSessionInput" class="form-control form-control-sm" value="2026/2027" placeholder="e.g. 2026/2027">
+    <div id="sessionConfigModal" class="modal-backdrop d-none" aria-modal="true" role="dialog" aria-labelledby="sessionModalTitle">
+        <div class="liquid-glass-modal auth-modal p-4 p-md-5">
+            <div class="liquid-orb liquid-orb-1" aria-hidden="true"></div>
+            <div class="liquid-orb liquid-orb-2" aria-hidden="true"></div>
+            <div class="liquid-glass-content">
+                <div class="glass-badge-row">
+                    <span class="glass-pill"><i class="fas fa-sparkles me-1"></i> Term &amp; Staff Setup</span>
+                    <span class="glass-sig">PraixTech</span>
                 </div>
-                <div class="col-6">
-                    <label for="modalTermSelect" class="form-label small fw-semibold">Term</label>
-                    <select id="modalTermSelect" class="form-select form-select-sm">
-                        <option value="1st Term">1st Term</option>
-                        <option value="2nd Term">2nd Term</option>
-                        <option value="3rd Term">3rd Term</option>
-                    </select>
+                <h4 id="sessionModalTitle" class="fw-bold mb-1">Academic Session &amp; Entry Profile</h4>
+                <p class="glass-subtitle mb-3">Configure active session, term, next resumption, and recording staff.</p>
+
+                <div class="glass-live-preview mb-3" id="sessionLivePreview">
+                    <span class="preview-tag">Active Context</span>
+                    <strong id="sessionPreviewText">1st Term · Session 2026/2027</strong>
+                    <small id="sessionPreviewDate">Resumes: Monday, January 4, 2027</small>
                 </div>
-                <div class="col-6">
-                    <label for="modalResumptionDateInput" class="form-label small fw-semibold">Next Resumption</label>
-                    <input type="date" id="modalResumptionDateInput" class="form-control form-control-sm" value="2027-01-04">
-                </div>
-                <div class="col-6">
-                    <label for="modalStaffNameInput" class="form-label small fw-semibold">Staff / Recorded By</label>
-                    <input type="text" id="modalStaffNameInput" class="form-control form-control-sm" placeholder="Optional staff name">
-                </div>
-            </div>
 
-            <div id="sessionLivePreview" class="session-preview-box mb-3">
-                <div id="sessionPreviewText" class="fw-bold small">1st Term · 2026/2027</div>
-                <div id="sessionPreviewDate" class="text-muted extra-small">Resumes: Monday, January 4, 2027</div>
-            </div>
-
-            <button type="button" id="continueToClassBtn" class="btn btn-brand w-100 fw-semibold">
-                Continue to Class Selection <i class="fas fa-arrow-right ms-1"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         MODAL 3: CLASS SELECTION
-         ========================================================= -->
-    <div id="classSelectModal" class="lga-modal-backdrop d-none">
-        <div class="lga-modal-card">
-            <div class="mb-3">
-                <h5 class="fw-bold mb-1"><i class="fas fa-chalkboard-teacher me-2 text-brand"></i>Select Class</h5>
-                <p class="text-muted small mb-0">Choose the class whose results you want to stage or process.</p>
-            </div>
-
-            <div class="mb-3">
-                <label for="classSelectInput" class="form-label small fw-semibold">Class</label>
-                <select id="classSelectInput" class="form-select">
-                    <option value="">-- Select Class --</option>
-                </select>
-            </div>
-
-            <button type="button" id="loadClassBtn" class="btn btn-brand w-100 fw-semibold" disabled>
-                <i class="fas fa-folder-open me-2"></i> Load Class Workspace
-            </button>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         MAIN WORKSPACE
-         ========================================================= -->
-    <div id="mainContent" class="d-none">
-        <!-- Top Navigation / Status Header -->
-        <header class="lga-topbar sticky-top">
-            <div class="container-fluid px-3 px-lg-4 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2">
-                    <img src="latter-glory logo.png" alt="Logo" class="lga-nav-logo" onerror="this.style.display='none'">
-                    <div>
-                        <div class="fw-bold lh-sm">LATTER GLORY ACADEMY</div>
-                        <div class="text-muted extra-small">Result Processing &amp; Two-Phase Ranking System</div>
+                <div class="row g-2 text-start mb-2">
+                    <div class="col-6">
+                        <label for="modalSessionInput" class="form-label glass-label">Academic Session</label>
+                        <input type="text" id="modalSessionInput" class="form-control glass-input" placeholder="e.g. 2026/2027" value="2026/2027" autocomplete="off">
+                    </div>
+                    <div class="col-6">
+                        <label for="modalTermSelect" class="form-label glass-label">Term</label>
+                        <select id="modalTermSelect" class="form-select glass-input">
+                            <option value="1st Term" selected>1st Term</option>
+                            <option value="2nd Term">2nd Term</option>
+                            <option value="3rd Term">3rd Term</option>
+                        </select>
                     </div>
                 </div>
 
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <!-- Term & Session Pill -->
-                    <span id="termChip" class="badge bg-light text-dark border px-3 py-2">1st Term 2026/2027</span>
+                <div class="text-start mb-2">
+                    <label for="modalResumptionDateInput" class="form-label glass-label">Next Term Begins Date</label>
+                    <input type="date" id="modalResumptionDateInput" class="form-control glass-input" value="2027-01-04">
+                </div>
 
-                    <!-- Class Processing State Pill -->
-                    <span id="classProcessingBadge" class="proc-badge is-pending">
-                        <i class="fas fa-hourglass-half me-1"></i> Pending Class Processing
-                    </span>
+                <div class="text-start mb-3">
+                    <label for="modalStaffNameInput" class="form-label glass-label">Staff Entering Results (Name / Initials)</label>
+                    <input type="text" id="modalStaffNameInput" class="form-control glass-input" placeholder="e.g. M.O.A or T.K.B" autocomplete="name">
+                </div>
 
-                    <!-- Principal Lock Pill -->
-                    <span id="principalApprovalBadge" class="badge bg-dark text-white px-2 py-2 d-none">
-                        <i class="fas fa-lock me-1"></i> Principal Locked
-                    </span>
+                <button id="continueToClassBtn" type="button" class="liquid-cta-btn">
+                    <span>Continue to Class Selection</span>
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+                <div class="glass-signature-footer mt-3">
+                    <span>Crafted with precision</span>
+                    <span class="sig-mark">PraixTech Studio</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                    <!-- Connection Health Pill -->
-                    <button type="button" id="healthStatusPill" class="health-pill is-checking" title="Click to check DB & Drive connection">
-                        <span class="health-dot"></span>
+    <div id="classSelectModal" class="modal-backdrop d-none">
+        <div class="auth-modal glassmorphic p-4">
+            <h4 class="text-danger mb-2 fw-bold">Select Class to Work On</h4>
+            <p class="text-muted small mb-4">Choose a class to load its roster, or enter student records manually.</p>
+            <select id="classSelectInput" class="form-select mb-3" aria-label="Select Class">
+                <option value="">-- Loading Classes... --</option>
+            </select>
+            <button id="loadClassBtn" type="button" disabled>Load Class</button>
+        </div>
+    </div>
+
+    <div id="mainContent" class="d-none">
+        <div class="container-fluid app-shell py-3 py-lg-4">
+            <header class="app-header mb-4">
+                <div class="brand-lockup">
+                    <div class="brand-mark">LG</div>
+                    <div>
+                        <div class="eyebrow">LATTER GLORY ACADEMY</div>
+                        <h1 class="app-title">Result Management</h1>
+                        <p class="app-subtitle mb-0">Two-phase class processing · Management analytics · Report generation</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="healthStatusPill" type="button" class="health-pill is-checking" title="Click to re-check connection status">
+                        <span class="pulse-dot" aria-hidden="true"></span>
                         <span id="healthStatusText">Checking links...</span>
                     </button>
-
-                    <!-- Switch Session / Class Controls -->
-                    <button type="button" id="editSessionBtn" class="btn btn-outline-secondary btn-sm">
-                        <i class="fas fa-calendar-edit me-1"></i> Session
+                    <span class="term-chip" id="termChip" title="Active Session & Term">Loading term...</span>
+                    <button id="editSessionBtn" class="btn btn-outline-brand btn-sm" type="button" title="Update Session, Term, Resumption Date & Staff">
+                        <i class="fas fa-sliders-h me-1"></i> Session &amp; Staff
                     </button>
-                    <button type="button" id="changeClassBtn" class="btn btn-outline-brand btn-sm">
-                        <i class="fas fa-exchange-alt me-1"></i> Switch Class
+                    <button id="changeClassBtn" class="btn btn-outline-brand btn-sm" type="button">
+                        <i class="fas fa-layer-group me-1"></i> Change class
                     </button>
                 </div>
-            </div>
-        </header>
+            </header>
 
-        <main class="container-fluid px-3 px-lg-4 py-4">
-
-            <!-- KPI DASHBOARD STRIP -->
-            <section class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                    <div class="lga-stat-card">
-                        <div class="stat-label">Rostered Students</div>
-                        <div id="statStudents" class="stat-value">0</div>
-                        <div id="classCountLabel" class="stat-sub">0 rostered students</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="lga-stat-card">
-                        <div class="stat-label">Staged / Saved Results</div>
-                        <div id="statSaved" class="stat-value">0</div>
-                        <div id="statProcessingSub" class="stat-sub">Staged — awaiting class processing</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="lga-stat-card">
-                        <div class="stat-label">Class Mean Average</div>
-                        <div id="statAverage" class="stat-value">—</div>
-                        <div class="stat-sub">Across staged subjects</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="lga-stat-card">
-                        <div class="stat-label">Top Performer</div>
-                        <div id="statTop" class="stat-value text-truncate">—</div>
-                        <div id="statTopScore" class="stat-sub">No saved results yet</div>
-                    </div>
-                </div>
+            <section class="dashboard-grid mb-4" aria-label="Class analytics">
+                <article class="stat-card">
+                    <span class="stat-label">Students in class</span>
+                    <strong id="statStudents">0</strong>
+                    <small>Registered roster</small>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Staged / Saved</span>
+                    <strong id="statSaved">0</strong>
+                    <small id="statProcessingSub">Pending class processing</small>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Class average</span>
+                    <strong id="statAverage">—</strong>
+                    <small>Across entered results</small>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Top performer</span>
+                    <strong id="statTop" class="stat-name">—</strong>
+                    <small id="statTopScore">No saved results yet</small>
+                </article>
             </section>
 
-            <!-- TWO-PHASE WORKFLOW & EXPORT ACTION BAR -->
-            <section class="lga-card mb-4">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom">
-                    <div>
-                        <h6 class="fw-bold mb-0"><i class="fas fa-tasks me-2 text-brand"></i>Class Processing, Cloud Sync &amp; Exports</h6>
-                        <small class="text-muted">
-                            <strong>Phase 1:</strong> Stage individual or bulk subject scores.
-                            <strong>Phase 2:</strong> Click <em>Process Class Results</em> to compute true subject &amp; overall class positions and unlock report cards.
-                        </small>
+            <!-- Two-Phase Processing Banner & Action Bar -->
+            <section class="processing-banner mb-4" id="processingBanner">
+                <div class="processing-banner-info">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span id="classProcessingBadge" class="proc-badge is-pending">
+                            <i class="fas fa-hourglass-half me-1"></i> Pending Class Processing (0/0 staged)
+                        </span>
+                        <span id="principalApprovalBadge" class="proc-badge is-unlocked d-none">
+                            <i class="fas fa-lock me-1"></i> Approved &amp; Locked
+                        </span>
                     </div>
-                    <div class="d-flex flex-wrap align-items-center gap-2">
-                        <span id="autosaveStatus" class="text-muted extra-small"></span>
-                        <span id="backupStatusBadge" class="sync-status"></span>
-                        <span id="driveSyncStatus" class="sync-status"></span>
-                    </div>
+                    <p id="processingBannerHint" class="mb-0 mt-1">
+                        Stage all student scores using <strong>Save for processing</strong>. Once the class is complete, click <strong>Process Class Results</strong> to compute subject &amp; overall rankings and unlock reports &amp; Drive sync.
+                    </p>
                 </div>
-
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <!-- Phase 2 Trigger (Always Visible) -->
-                    <button type="button" id="processClassBtn" class="btn btn-brand fw-semibold">
-                        <i class="fas fa-calculator me-1"></i> Process Class Results
+                <div class="processing-banner-actions">
+                    <button id="processClassBtn" class="btn btn-process btn-sm" type="button">
+                        <i class="fas fa-cogs me-1"></i> Process Class Results
                     </button>
-
-                    <!-- Post-Processing Unlocked Actions -->
-                    <button type="button" id="classSummaryPdfBtn" class="btn btn-outline-brand d-none" data-requires-processed="true">
-                        <i class="fas fa-file-pdf me-1"></i> Class Summary &amp; Broadsheet PDF
-                    </button>
-
-                    <button type="button" id="batchPdfBtn" class="btn btn-outline-brand d-none" data-requires-processed="true">
-                        <i class="fas fa-file-archive me-1"></i> Download All Report Cards (ZIP)
-                    </button>
-
-                    <button type="button" id="exportClassCsvBtn" class="btn btn-outline-secondary d-none" data-requires-processed="true">
-                        <i class="fas fa-file-csv me-1"></i> Export CSV
-                    </button>
-
-                    <button type="button" id="syncDriveBtn" class="btn btn-success d-none" data-requires-processed="true">
-                        <i class="fas fa-cloud-upload-alt me-1"></i> Sync to Google Drive
-                    </button>
-
-                    <button type="button" id="approveLockBtn" class="btn btn-dark d-none" data-requires-processed="true">
+                    <button id="approveLockBtn" data-requires-processed="true" class="btn btn-outline-brand btn-sm d-none" type="button">
                         <i class="fas fa-shield-alt me-1"></i> Approve &amp; Lock
                     </button>
-
-                    <button type="button" id="promoteClassBtn" class="btn btn-outline-dark d-none" data-requires-processed="true">
-                        <i class="fas fa-graduation-cap me-1"></i> Export Promoted Roster
+                    <button id="promoteClassBtn" data-requires-processed="true" class="btn btn-outline-brand btn-sm d-none" type="button">
+                        <i class="fas fa-level-up-alt me-1"></i> Promote Class
                     </button>
+                </div>
+            </section>
 
-                    <!-- Always-available Cloud Pull & Local JSON Backup -->
-                    <div class="ms-lg-auto d-flex flex-wrap gap-2">
-                        <button type="button" id="pullDriveBtn" class="btn btn-outline-primary btn-sm">
+            <section class="workspace-card mb-4">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CLASS WORKSPACE</span>
+                        <h2>Staged &amp; processed class results</h2>
+                        <p>Stage every student first. Final exports and Google Drive sync unlock automatically after class processing.</p>
+                    </div>
+                    <div class="workspace-actions">
+                        <button id="exportBackupBtn" class="btn btn-outline-brand btn-sm" type="button">
+                            <i class="fas fa-download me-1"></i> Backup data
+                        </button>
+                        <button id="importBackupBtn" class="btn btn-outline-brand btn-sm" type="button">
+                            <i class="fas fa-upload me-1"></i> Restore backup
+                        </button>
+                        <input id="backupFileInput" type="file" accept="application/json,.json" hidden>
+                        <button id="pullDriveBtn" class="btn btn-outline-drive btn-sm" type="button">
                             <i class="fas fa-cloud-download-alt me-1"></i> Pull from Drive
                         </button>
-                        <button type="button" id="exportBackupBtn" class="btn btn-outline-secondary btn-sm">
-                            <i class="fas fa-download me-1"></i> Export Backup
+                        <button id="exportClassCsvBtn" data-requires-processed="true" class="btn btn-outline-brand btn-sm d-none" type="button">
+                            <i class="fas fa-file-csv me-1"></i> Export CSV
                         </button>
-                        <button type="button" id="importBackupBtn" class="btn btn-outline-secondary btn-sm">
-                            <i class="fas fa-upload me-1"></i> Restore Backup
+                        <button id="classSummaryPdfBtn" data-requires-processed="true" class="btn btn-brand btn-sm d-none" type="button">
+                            <i class="fas fa-file-pdf me-1"></i> Class summary PDF
                         </button>
-                        <input type="file" id="backupFileInput" accept=".json,application/json" class="d-none">
+                        <button id="batchPdfBtn" data-requires-processed="true" class="btn btn-dark btn-sm d-none" type="button">
+                            <i class="fas fa-file-archive me-1"></i> Student PDF pack
+                        </button>
+                        <button id="syncDriveBtn" data-requires-processed="true" class="btn btn-drive btn-sm d-none" type="button">
+                            <i class="fab fa-google-drive me-1"></i> Sync to Drive
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive roster-wrap">
+                    <table class="table roster-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Reg. number</th>
+                                <th>Workflow status</th>
+                                <th>Average</th>
+                                <th>Class Pos.</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rosterBody">
+                            <tr><td colspan="6" class="empty-state">Choose a class to load its roster.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="workspace-foot">
+                    <span id="autosaveStatus"><i class="fas fa-cloud me-1"></i> Local autosave is ready</span>
+                    <span id="classCountLabel"></span>
+                    <span id="backupStatusBadge" class="sync-status"></span>
+                    <span id="driveSyncStatus" class="sync-status"></span>
+                </div>
+
+                <div class="subject-analytics">
+                    <div class="analytics-title">
+                        <div>
+                            <span class="eyebrow">ACADEMIC &amp; MANAGEMENT INSIGHT</span>
+                            <h3>Subject performance &amp; grade distribution</h3>
+                        </div>
+                        <span class="analytics-hint" id="analyticsStatusHint">Updates live; finalized upon class processing</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table subject-analytics-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Students</th>
+                                    <th>Average</th>
+                                    <th>Highest / Lowest</th>
+                                    <th>Pass rate</th>
+                                    <th>Grades (A-F)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectAnalyticsBody">
+                                <tr><td colspan="6" class="empty-state">Save student results to see subject-level analysis.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bulk-entry">
+                    <div class="analytics-title">
+                        <div>
+                            <span class="eyebrow">FASTER CLASS ENTRY</span>
+                            <h3>Bulk subject score entry</h3>
+                            <p class="bulk-description">Stage one subject's CA and exam scores for several students in one pass.</p>
+                        </div>
+                        <div class="bulk-controls">
+                            <select id="bulkSubjectSelect" class="form-select form-select-sm" aria-label="Subject for bulk entry">
+                                <option value="">Choose subject</option>
+                            </select>
+                            <button id="saveBulkScoresBtn" class="btn btn-brand btn-sm" type="button">
+                                <i class="fas fa-inbox me-1"></i> Stage class scores
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table bulk-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>CA / 40</th>
+                                    <th>Exam / 60</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bulkScoresBody">
+                                <tr><td colspan="4" class="empty-state">Choose a class to prepare the bulk score sheet.</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </section>
 
-            <!-- MAIN WORKSPACE TABS -->
-            <ul class="nav nav-tabs mb-3" id="workspaceTabs" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active fw-semibold" id="tab-individual" data-bs-toggle="tab" data-bs-target="#pane-individual" type="button" role="tab">
-                        <i class="fas fa-user-edit me-1"></i> Student Result Entry
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-semibold" id="tab-bulk" data-bs-toggle="tab" data-bs-target="#pane-bulk" type="button" role="tab">
-                        <i class="fas fa-table me-1"></i> Bulk Subject Score Sheet
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-semibold" id="tab-roster" data-bs-toggle="tab" data-bs-target="#pane-roster" type="button" role="tab">
-                        <i class="fas fa-users me-1"></i> Class Roster &amp; Subject Analytics
-                    </button>
-                </li>
-            </ul>
-
-            <div class="tab-content">
-                <!-- =====================================================
-                     TAB 1: INDIVIDUAL STUDENT RESULT ENTRY
-                     ===================================================== -->
-                <div class="tab-pane fade show active" id="pane-individual" role="tabpanel">
-                    <div class="row g-4">
-                        <div class="col-lg-8">
-                            <div class="lga-card">
-                                <h6 class="fw-bold mb-3"><i class="fas fa-id-card me-2 text-brand"></i>Student Details &amp; Subject Scores</h6>
-
-                                <!-- Student Selector & Bio -->
-                                <div class="row g-3 mb-3">
-                                    <div class="col-md-6">
-                                        <label for="regNumberSelect" class="form-label small fw-semibold">Select Student / Registration No.</label>
-                                        <select id="regNumberSelect" class="form-select form-select-sm">
-                                            <option value="">Select Student...</option>
-                                        </select>
-                                        <input type="text" id="manualRegNumber" class="form-control form-control-sm mt-2 d-none" placeholder="Enter Registration No. (e.g. LGA/2601001)">
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label for="studentName" class="form-label small fw-semibold">Full Name</label>
-                                        <input type="text" id="studentName" class="form-control form-control-sm" placeholder="Student full name" readonly>
-                                    </div>
-
-                                    <div class="col-6 col-md-3">
-                                        <label for="studentClass" class="form-label small fw-semibold">Class</label>
-                                        <input type="text" id="studentClass" class="form-control form-control-sm" readonly>
-                                    </div>
-
-                                    <div class="col-6 col-md-3">
-                                        <label for="studentGender" class="form-label small fw-semibold">Gender</label>
-                                        <select id="studentGender" class="form-select form-select-sm" disabled>
-                                            <option value="">Select...</option>
-                                            <option value="Male">Male</option>
-                                            <option value="Female">Female</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-6 col-md-3">
-                                        <label for="studentYearJoined" class="form-label small fw-semibold">Year Joined</label>
-                                        <input type="text" id="studentYearJoined" class="form-control form-control-sm" placeholder="e.g. 2024" readonly>
-                                    </div>
-
-                                    <div class="col-6 col-md-3">
-                                        <label for="recordedByInput" class="form-label small fw-semibold">Recorded By</label>
-                                        <input type="text" id="recordedByInput" class="form-control form-control-sm" placeholder="Teacher name">
-                                    </div>
-                                </div>
-
-                                <!-- Subjects Table -->
-                                <div class="table-responsive mb-3">
-                                    <table class="table table-bordered align-middle mb-0 lga-table">
-                                        <thead>
-                                            <tr>
-                                                <th style="width: 34%;">Subject</th>
-                                                <th style="width: 14%;">CA (40)</th>
-                                                <th style="width: 14%;">Exam (60)</th>
-                                                <th class="text-center" style="width: 10%;">Total</th>
-                                                <th class="text-center" style="width: 9%;">Grade</th>
-                                                <th class="text-center" style="width: 11%;">Pos.</th>
-                                                <th class="text-center" style="width: 8%;">Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="subjectsBody"></tbody>
-                                    </table>
-                                </div>
-
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    <button type="button" id="addSubjectBtn" class="btn btn-outline-brand btn-sm">
-                                        <i class="fas fa-plus me-1"></i> Add Subject
-                                    </button>
-                                    <span class="text-muted extra-small">Grading: A (75–100) · B (65–74) · C (50–64) · D (40–49) · F (0–39)</span>
-                                </div>
-
-                                <!-- Remarks & Resumption -->
-                                <div class="row g-3 mb-4">
-                                    <div class="col-md-6">
-                                        <label for="classTeacherComment" class="form-label small fw-semibold">Class Teacher's Remark</label>
-                                        <select id="classTeacherComment" class="form-select form-select-sm"></select>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="principalComment" class="form-label small fw-semibold">Principal's Remark</label>
-                                        <select id="principalComment" class="form-select form-select-sm"></select>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="p-2 rounded bg-light border small">
-                                            <strong>Next Term Resumption Date:</strong>
-                                            <span id="resumptionDateValue" class="ms-1">Monday, January 4, 2027</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Form Actions -->
-                                <div class="d-flex flex-wrap gap-2">
-                                    <button type="button" id="saveResultBtn" class="btn btn-brand fw-semibold">
-                                        <i class="fas fa-inbox me-2"></i> Save for processing
-                                    </button>
-
-                                    <button type="button" id="generateReportBtn" class="btn btn-outline-dark d-none" data-requires-processed="true">
-                                        <i class="fas fa-eye me-1"></i> Preview Report Card
-                                    </button>
-
-                                    <button type="button" id="savePdfBtn" class="btn btn-success d-none" data-requires-processed="true">
-                                        <i class="fas fa-file-pdf me-1"></i> Download Student PDF
-                                    </button>
-                                </div>
+            <div class="row">
+                <div class="col-lg-4 order-lg-2 mb-4">
+                    <div class="card glass-card p-3 p-lg-4 h-100">
+                        <div class="panel-heading">
+                            <span class="panel-icon"><i class="fas fa-user"></i></span>
+                            <div>
+                                <h2>Student details</h2>
+                                <p>Identity, bio data &amp; class information</p>
                             </div>
                         </div>
-
-                        <!-- Student Photo & PDF Preview Column -->
-                        <div class="col-lg-4">
-                            <div class="lga-card mb-3 text-center">
-                                <h6 class="fw-bold mb-2">Student Passport Photo</h6>
-                                <img id="photoPreview" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Student Passport" class="lga-photo-box mb-2">
-                                <div>
-                                    <label for="studentPhoto" class="btn btn-outline-secondary btn-sm">
-                                        <i class="fas fa-camera me-1"></i> Upload / Replace Photo
-                                    </label>
-                                    <input type="file" id="studentPhoto" accept="image/*" class="d-none">
-                                </div>
+                        <div class="mb-3 text-center">
+                            <div id="photoContainer" class="photo-container mb-2 mx-auto">
+                                <img id="photoPreview" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Student Photo" class="student-photo-preview border rounded" />
                             </div>
-
-                            <div id="reportPreview" class="lga-card d-none"></div>
+                            <small class="d-block text-muted mt-1">Photo auto-loads for registered students. You can upload a replacement.</small>
+                            <input type="file" id="studentPhoto" class="form-control form-control-sm mt-2" accept="image/*" />
                         </div>
-                    </div>
-                </div>
-
-                <!-- =====================================================
-                     TAB 2: BULK SUBJECT SCORE SHEET
-                     ===================================================== -->
-                <div class="tab-pane fade" id="pane-bulk" role="tabpanel">
-                    <div class="lga-card">
-                        <div class="row g-3 align-items-end mb-3">
-                            <div class="col-md-5">
-                                <label for="bulkSubjectSelect" class="form-label small fw-semibold">Select Subject for Bulk Entry</label>
-                                <select id="bulkSubjectSelect" class="form-select">
-                                    <option value="">Choose subject</option>
+                        <div class="mb-3">
+                            <label for="regNumberSelect" class="form-label">Select Student Reg No.</label>
+                            <select id="regNumberSelect" class="form-select custom-input" disabled>
+                                <option value="">Select Class First...</option>
+                            </select>
+                            <input type="text" id="manualRegNumber" class="form-control custom-input mt-2 d-none" placeholder="Enter student registration number" autocomplete="off">
+                        </div>
+                        <div class="mb-3">
+                            <label for="studentName" class="form-label">Student Full Name</label>
+                            <input type="text" id="studentName" class="form-control custom-input" placeholder="Enter student full name" autocomplete="name">
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label for="studentClass" class="form-label">Class</label>
+                                <input type="text" id="studentClass" class="form-control custom-input" readonly>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label for="studentGender" class="form-label">Gender</label>
+                                <select id="studentGender" class="form-select custom-input">
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
                                 </select>
                             </div>
-                            <div class="col-md-7 text-md-end">
-                                <button type="button" id="saveBulkScoresBtn" class="btn btn-brand fw-semibold">
-                                    <i class="fas fa-inbox me-1"></i> Stage Subject Scores for Processing
-                                </button>
-                            </div>
                         </div>
-
-                        <div class="table-responsive">
-                            <table class="table table-bordered align-middle lga-table mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Student Name &amp; Reg. No.</th>
-                                        <th style="width: 140px;">CA (0–40)</th>
-                                        <th style="width: 140px;">Exam (0–60)</th>
-                                        <th style="width: 110px;">Total (100)</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bulkScoresBody">
-                                    <tr>
-                                        <td colspan="4" class="empty-state">Choose a subject above to load the class score sheet.</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label for="studentYearJoined" class="form-label">Year Joined</label>
+                                <input type="text" id="studentYearJoined" class="form-control custom-input" placeholder="e.g. 2026" inputmode="numeric">
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label for="recordedByInput" class="form-label">Entered By</label>
+                                <input type="text" id="recordedByInput" class="form-control custom-input" placeholder="Teacher initials">
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- =====================================================
-                     TAB 3: CLASS ROSTER & SUBJECT ANALYTICS
-                     ===================================================== -->
-                <div class="tab-pane fade" id="pane-roster" role="tabpanel">
-                    <div class="row g-4">
-                        <div class="col-12">
-                            <div class="lga-card">
-                                <h6 class="fw-bold mb-3"><i class="fas fa-list-ol me-2 text-brand"></i>Class Roster &amp; Overall Standing</h6>
-                                <div class="table-responsive">
-                                    <table class="table table-hover align-middle lga-table mb-0">
-                                        <thead>
-                                            <tr>
-                                                <th>Student</th>
-                                                <th>Reg. Number</th>
-                                                <th>Status</th>
-                                                <th>Average (%)</th>
-                                                <th>Overall Position</th>
-                                                <th>Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="rosterBody"></tbody>
-                                    </table>
-                                </div>
+                <div class="col-lg-8 order-lg-1 mb-4">
+                    <div class="card glass-card p-3 p-lg-4">
+                        <div class="panel-heading">
+                            <span class="panel-icon"><i class="fas fa-chart-column"></i></span>
+                            <div>
+                                <h2>Academic scores</h2>
+                                <p>Positions remain <strong>Pending</strong> until the entire class is processed</p>
                             </div>
                         </div>
+                        <div class="table-responsive mb-4">
+                            <table class="table table-bordered table-striped align-middle text-center score-table">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th style="width: 34%;">Subject</th>
+                                        <th style="width: 16%;">CA (40)</th>
+                                        <th style="width: 16%;">Exam (60)</th>
+                                        <th style="width: 12%;">Total (100)</th>
+                                        <th style="width: 10%;">Grade</th>
+                                        <th style="width: 12%;">Pos.</th>
+                                        <th style="width: 44px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subjectsBody"></tbody>
+                            </table>
+                        </div>
+                        <button id="addSubjectBtn" type="button" class="btn btn-outline-danger btn-sm mb-4">
+                            <i class="fas fa-plus me-1"></i> Add Subject
+                        </button>
 
-                        <div class="col-12">
-                            <div class="lga-card">
-                                <h6 class="fw-bold mb-3"><i class="fas fa-chart-bar me-2 text-brand"></i>Subject-Level Performance Breakdown</h6>
-                                <div class="table-responsive">
-                                    <table class="table table-bordered align-middle lga-table mb-0">
-                                        <thead>
-                                            <tr>
-                                                <th>Subject</th>
-                                                <th>Students</th>
-                                                <th>Class Average</th>
-                                                <th>Highest / Lowest</th>
-                                                <th>Pass Rate (&ge;40%)</th>
-                                                <th>Grade Distribution</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="subjectAnalyticsBody"></tbody>
-                                    </table>
-                                </div>
+                        <div class="panel-heading mt-4">
+                            <span class="panel-icon"><i class="fas fa-comment-dots"></i></span>
+                            <div>
+                                <h2>Comments &amp; other details</h2>
+                                <p>Teacher remarks and resumption information</p>
+                            </div>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-6 col-12">
+                                <label for="classTeacherComment" class="form-label">Class Teacher's Comment</label>
+                                <select id="classTeacherComment" class="form-select custom-input"></select>
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <label for="principalComment" class="form-label">Principal's Comment</label>
+                                <select id="principalComment" class="form-select custom-input"></select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="resumptionDateValue">Next Term Resumption Date</label>
+                                <span id="resumptionDateValue" class="form-control bg-light custom-input"></span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </main>
+
+            <div id="reportPreview" class="d-none card shadow-sm p-3" style="max-width: 210mm; margin: 0 auto;"></div>
+
+            <div class="result-actions mt-4">
+                <button id="saveResultBtn" type="button" class="btn btn-brand">
+                    <i class="fas fa-inbox me-2"></i> Save for processing
+                </button>
+                <button id="generateReportBtn" data-requires-processed="true" type="button" class="btn btn-outline-brand d-none">
+                    <i class="fas fa-eye me-2"></i> Preview report
+                </button>
+                <button id="savePdfBtn" data-requires-processed="true" type="button" class="btn btn-dark d-none">
+                    <i class="fas fa-file-pdf me-2"></i> Download PDF
+                </button>
+            </div>
+
+            <p class="security-note mt-3">
+                <i class="fas fa-shield-alt me-1"></i> Two-phase grading active: stage all students first, then click <strong>Process Class Results</strong> to lock in positions, management analytics, report cards, and Drive sync.
+            </p>
+        </div>
     </div>
 
-    <!-- Bootstrap Bundle JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- jsPDF & JSZip for Report Cards and Batch ZIP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <!-- Main Application Script -->
     <script src="script.js"></script>
 </body>
 </html>
