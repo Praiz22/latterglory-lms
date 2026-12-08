@@ -484,5 +484,347 @@
       "relationship": "Parent",
       "phone": "08137635788"
     }
+  },
+  {
+    "id": "ST028",
+    "regNumber": "LGA/25/09/028",
+    "name": "OKERONBI CHRISTOPHER",
+    "class": "JSS 3",
+    "gender": "Male",
+    "photo": "okeronbi_christopher.jpg",
+    "dob": "2014-10-06",
+    "yearJoined": "2025",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogo Oluwa Local Government",
+    "address": "OKE OSURU AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS OKERONBI",
+      "relationship": "Parent",
+      "phone": "070777338"
+    }
+  },
+  {
+    "id": "ST029",
+    "regNumber": "LGA/24/09/029",
+    "name": "OLABODE PROMISE",
+    "class": "JSS 3",
+    "gender": "Male",
+    "photo": "olabode_promise.jpg",
+    "dob": "2013-11-26",
+    "yearJoined": "2024",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "JK ATANDA AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS OLABODE",
+      "relationship": "Parent",
+      "phone": "090234419447"
+    }
+  },
+  {
+    "id": "ST030",
+    "regNumber": "LGA/15/09/030",
+    "name": "ADEGBILE PRINCESS",
+    "class": "JSS 3",
+    "gender": "Female",
+    "photo": "adegbile_princess.jpg",
+    "dob": "2012-06-22",
+    "yearJoined": "2015",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "AROWOMOLE AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS ADEGBILE",
+      "relationship": "Parent",
+      "phone": "07034355743"
+    }
+  },
+  {
+    "id": "ST031",
+    "regNumber": "LGA/26/07/031",
+    "name": "ADEWOLE NAOMI",
+    "class": "JSS 1",
+    "gender": "Female",
+    "photo": "adewole_naomi.jpg",
+    "dob": "2013-10-05",
+    "yearJoined": "2026",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "BOLORUNDURO AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS ADEWOLE",
+      "relationship": "Parent",
+      "phone": "08034823594"
+    }
+  },
+  {
+    "id": "ST032",
+    "regNumber": "LGA/25/09/032",
+    "name": "AJADI MERCY",
+    "class": "JSS 3",
+    "gender": "Female",
+    "photo": "ajadi_mercy.jpg",
+    "dob": "2013-10-10",
+    "yearJoined": "2025",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "SUN-UN SUN-UN AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS AJADI",
+      "relationship": "Parent",
+      "phone": ""
+    }
+  },
+  {
+    "id": "ST033",
+    "regNumber": "LGA/26/09/033",
+    "name": "AJANI AYOMIDE",
+    "class": "JSS 3",
+    "gender": "Female",
+    "photo": "ajani_ayomide.jpg",
+    "dob": "2011-11-20",
+    "yearJoined": "2026",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OKE BEULAH",
+    "guardian": {
+      "name": "MR AND MRS AJANI",
+      "relationship": "Parent",
+      "phone": "07070973626"
+    }
+  },
+  {
+    "id": "ST034",
+    "regNumber": "LGA/23/09/034",
+    "name": "AKANJI RACHAEL",
+    "class": "JSS 3",
+    "gender": "Female",
+    "photo": "akanji_rachael.jpg",
+    "dob": "2012-07-12",
+    "yearJoined": "2023",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "JK ATANDA AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS AKANJI",
+      "relationship": "Parent",
+      "phone": "07042826266"
+    }
+  },
+  {
+    "id": "ST035",
+    "regNumber": "LGA/24/09/035",
+    "name": "EMMANUEL ADURAGBEMI",
+    "class": "JSS 3",
+    "gender": "Female",
+    "photo": "emmanuel_aduragbemi.jpg",
+    "dob": "2013-03-18",
+    "yearJoined": "2024",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OWOLAKE AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS EMMANUEL",
+      "relationship": "Parent",
+      "phone": "09165826902"
+    }
+  },
+  {
+    "id": "ST036",
+    "regNumber": "LGA/23/09/036",
+    "name": "GBEMISOYE MARY",
+    "class": "JSS 3",
+    "gender": "Female",
+    "photo": "gbemisoye_mary.jpg",
+    "dob": "2013-06-26",
+    "yearJoined": "2023",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OKE BEULAH AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS GBEMISOYE",
+      "relationship": "Parent",
+      "phone": "09043020346"
+    }
+  },
+  {
+    "id": "ST037",
+    "regNumber": "LGA/24/09/037",
+    "name": "IDOGBE BOLUWATIFE",
+    "class": "JSS 3",
+    "gender": "Female",
+    "photo": "idogbe_boluwatife.jpg",
+    "dob": "2012-12-12",
+    "yearJoined": "2024",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OBANDI AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS IDOGBE",
+      "relationship": "Parent",
+      "phone": "09038068372"
+    }
+  },
+  {
+    "id": "ST038",
+    "regNumber": "LGA/15/09/038",
+    "name": "OLADIPUPO FADESHEWA",
+    "class": "JSS 3",
+    "gender": "Female",
+    "photo": "oladipupo_fadeshewa.jpg",
+    "dob": "2013-06-04",
+    "yearJoined": "2015",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OKE ALAPATA",
+    "guardian": {
+      "name": "MR AND MRS OLADIPUPO",
+      "relationship": "Parent",
+      "phone": "08036887132"
+    }
+  },
+  {
+    "id": "ST039",
+    "regNumber": "LGA/25/09/039",
+    "name": "FAGBOLA AYOMIDE",
+    "class": "SSS 1",
+    "gender": "Male",
+    "photo": "fagbola_ayomide.jpg",
+    "dob": "2011-02-09",
+    "yearJoined": "2025",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "JK ATANDA AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS FAGBOLA",
+      "relationship": "Parent",
+      "phone": "09029337316"
+    }
+  },
+  {
+    "id": "ST040",
+    "regNumber": "LGA/25/09/040",
+    "name": "OLABISI ABIODUN",
+    "class": "SSS 1",
+    "gender": "Male",
+    "photo": "olabisi_abiodun.jpg",
+    "dob": "2010-12-25",
+    "yearJoined": "2025",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "BAPTIST HIGH SCHOOL AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS OLABISI",
+      "relationship": "Parent",
+      "phone": "07051245224"
+    }
+  },
+  {
+    "id": "ST041",
+    "regNumber": "LGA/22/09/041",
+    "name": "EMMANUEL TAIWO",
+    "class": "SSS 2",
+    "gender": "Male",
+    "photo": "emmanuel_taiwo.jpg",
+    "dob": "2010-05-10",
+    "yearJoined": "2022",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OWOLAKE AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS EMMANUEL",
+      "relationship": "Parent",
+      "phone": "07010536860"
+    }
+  },
+  {
+    "id": "ST042",
+    "regNumber": "LGA/15/09/042",
+    "name": "ADEWUSI MARY",
+    "class": "SSS 2",
+    "gender": "Female",
+    "photo": "adewusi_mary.jpg",
+    "dob": "2011-03-16",
+    "yearJoined": "2015",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OBANDI AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS ADEWUSI",
+      "relationship": "Parent",
+      "phone": "07068036303"
+    }
+  },
+  {
+    "id": "ST043",
+    "regNumber": "LGA/15/09/043",
+    "name": "OGUNIYI JULIANAH",
+    "class": "SSS 2",
+    "gender": "Female",
+    "photo": "oguniyi_julianah.jpg",
+    "dob": "2010-03-21",
+    "yearJoined": "2015",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OWOLAKE AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRSOGUNIYI",
+      "relationship": "Parent",
+      "phone": "07064363126"
+    }
+  },
+  {
+    "id": "ST044",
+    "regNumber": "LGA/23/09/044",
+    "name": "GBEMISOYE ALEX",
+    "class": "SSS 3",
+    "gender": "Male",
+    "photo": "gbemisoye_alex.jpg",
+    "dob": "2010-12-27",
+    "yearJoined": "2023",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OKE BEULAH AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS GBEMISOYE",
+      "relationship": "Parent",
+      "phone": "09043020346"
+    }
+  },
+  {
+    "id": "ST045",
+    "regNumber": "LGA/15/09/045",
+    "name": "OLADOKUN PEACE",
+    "class": "SSS 3",
+    "gender": "Male",
+    "photo": "oladokun_peace.jpg",
+    "dob": "2010-12-05",
+    "yearJoined": "2015",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OKE OSURU AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS OLADOKUN",
+      "relationship": "Parent",
+      "phone": "08162873036"
+    }
+  },
+  {
+    "id": "ST046",
+    "regNumber": "LGA/24/09/046",
+    "name": "JOKOTOYE MARY",
+    "class": "SSS 3",
+    "gender": "Female",
+    "photo": "jokotoye_mary.jpg",
+    "dob": "2010-10-25",
+    "yearJoined": "2024",
+    "stateOfOrigin": "Oyo",
+    "lga": "Ogbomosho South",
+    "address": "OJUDE OGBO AREA OGBOMOSO",
+    "guardian": {
+      "name": "MR AND MRS JOKOTOYE",
+      "relationship": "Parent",
+      "phone": "08087487324"
+    }
   }
 ]
